@@ -38,7 +38,7 @@ THIRD_PARTY=(
   'anti-malware|Cisco Systems, Inc.|Cisco Secure Endpoint|/Applications/Cisco Secure Endpoint/Secure Endpoint Connector.app|/Applications/Cisco Secure Endpoint/Secure Endpoint Service.app/Contents/MacOS/ampdaemon;/Applications/Cisco Secure Endpoint/Secure Endpoint Service.app/Contents/MacOS/ampscansvc'
   'disk-backup|Google Inc.|Google Drive|/Applications/Google Drive.app|/Applications/Google Drive.app/Contents/PlugIns/DFSFileProviderExtension.appex/Contents/MacOS/DFSFileProviderExtension'
   'patch-management|VMware, Inc.|Workspace ONE Intelligent Hub|/Applications/Workspace ONE Intelligent Hub.app|/Applications/Workspace ONE Intelligent Hub.app/Contents/Resources/IntelligentHubAgent.app/Contents/MacOS/IntelligentHubAgent'
-  'patch-management|Qualys, Inc.|Qualys Cloud Security Agent|/Applications/QualysCloudAgent.app|/Applications/QualysCloudAgent.app/Contents/MacOS/qualys-cloud-agent;/Applications/QualysCloudAgent.app/Contents/MacOS/qualys-cep'
+  'patch-management|Qualys, Inc.|Qualys Cloud Security Agent|/Applications/QualysCloudAgent.app|/Applications/QualysCloudAgent.app/Contents/MacOS/qualys-cloud-agent'
   'patch-management|Microsoft Corporation|Microsoft AutoUpdate|/Library/Application Support/Microsoft/MAU2.0/Microsoft AutoUpdate.app|launchd:gui/com.microsoft.update.agent'
 )
 
