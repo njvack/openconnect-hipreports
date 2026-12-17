@@ -198,6 +198,28 @@ stdout = '''
 '''
 
 [[command]]
+argv = ["/bin/launchctl", "print", "system/com.qualys.cloud-agent"]
+stdout = '''
+system/com.qualys.cloud-agent = {
+	active count = 1
+	path = /Library/LaunchDaemons/com.qualys.cloud-agent.plist
+	type = LaunchDaemon
+	state = running
+
+	program = /Applications/QualysCloudAgent.app/Contents/MacOS/qualys-cloud-agent
+	pid = 578
+	endpoints = {
+		"com.qualys.cloud-agent" = {
+			port = 0x1a03
+			active = 1
+			state = active
+		}
+	}
+	job state = running
+}
+'''
+
+[[command]]
 argv = ["/bin/launchctl", "print", "gui/501/com.microsoft.update.agent"]
 stdout = '''
 gui/501/com.microsoft.update.agent = {

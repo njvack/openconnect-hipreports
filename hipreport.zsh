@@ -29,7 +29,8 @@ CLIENT_VERSION_DEFAULT=6.2.8-1045
 # Third-party products, reported only if the app is installed.
 # Fields: category|vendor|product|app path|process_1;process_2;process_n
 # "process" entries can either be a path to a process, or an entry like:
-# launchd:gui/<label> or launchd:system/<label>
+# launchd:gui/<label> or launchd:system/<label> (loaded), or
+# running:gui/<label> or running:system/<label> (loaded and running)
 # "gui" will be replaced by "gui/$UID"
 # Enabled/real-time state is "is *every* process listed running / launchctl enabled"
 # If no process entries are there, lists n/a
@@ -38,7 +39,7 @@ THIRD_PARTY=(
   'anti-malware|Cisco Systems, Inc.|Cisco Secure Endpoint|/Applications/Cisco Secure Endpoint/Secure Endpoint Connector.app|/Applications/Cisco Secure Endpoint/Secure Endpoint Service.app/Contents/MacOS/ampdaemon;/Applications/Cisco Secure Endpoint/Secure Endpoint Service.app/Contents/MacOS/ampscansvc'
   'disk-backup|Google Inc.|Google Drive|/Applications/Google Drive.app|/Applications/Google Drive.app/Contents/PlugIns/DFSFileProviderExtension.appex/Contents/MacOS/DFSFileProviderExtension'
   'patch-management|VMware, Inc.|Workspace ONE Intelligent Hub|/Applications/Workspace ONE Intelligent Hub.app|/Applications/Workspace ONE Intelligent Hub.app/Contents/Resources/IntelligentHubAgent.app/Contents/MacOS/IntelligentHubAgent'
-  'patch-management|Qualys, Inc.|Qualys Cloud Security Agent|/Applications/QualysCloudAgent.app|/Applications/QualysCloudAgent.app/Contents/MacOS/qualys-cloud-agent'
+  'patch-management|Qualys, Inc.|Qualys Cloud Security Agent|/Applications/QualysCloudAgent.app|running:system/com.qualys.cloud-agent'
   'patch-management|Microsoft Corporation|Microsoft AutoUpdate|/Library/Application Support/Microsoft/MAU2.0/Microsoft AutoUpdate.app|launchd:gui/com.microsoft.update.agent'
 )
 
@@ -235,8 +236,9 @@ volume_encryption() {
   esac
 }
 
-# yes if every item in the ;-separated list is running (executable path) or
-# loaded (launchd:<label>, in the user's GUI session); n/a if none given.
+# yes if every item in the ;-separated list is running (executable path),
+# loaded (launchd:<domain>/<label>) or loaded and running
+# (running:<domain>/<label>); n/a if none given.
 process_state() {
   local item running
   [[ -n ${1-} ]] || { print n/a; return }
@@ -246,6 +248,10 @@ process_state() {
       local target=${item#launchd:}
       [[ $target == gui/* ]] && target="gui/$UID/${target#gui/}"
       launchctl print "$target" >/dev/null 2>&1 || { print no; return }
+    elif [[ $item == running:* ]]; then
+      local target=${item#running:}
+      [[ $target == gui/* ]] && target="gui/$UID/${target#gui/}"
+      launchctl print "$target" 2>/dev/null | grep -Eq '^[[:space:]]+state = running$' || { print no; return }
     else
       grep -Fxq -- "$item" <<< "$running" || { print no; return }
     fi

@@ -5,5 +5,9 @@ when.exists = "/Applications/QualysCloudAgent.app"
 
 [fields]
 version = { probe = "bundle_version", path = "/Applications/QualysCloudAgent.app" }
-# Only the main agent: newer installs no longer keep qualys-cep running.
-is-enabled = { probe = "process", path = "/Applications/QualysCloudAgent.app/Contents/MacOS/qualys-cloud-agent" }
+# The agent's LaunchDaemon. `launchctl print` works without root; it succeeds
+# for a loaded job even when it isn't running, so look for its top-level
+# state. Nested blocks print "state = active", which doesn't match.
+is-enabled = { probe = "command", argv = ["/bin/launchctl", "print", "system/com.qualys.cloud-agent"], map = [
+  { match = '(?m)^\s+state = running$', value = "yes" },
+], default = "no" }
